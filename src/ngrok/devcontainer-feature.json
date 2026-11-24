@@ -1,0 +1,16 @@
+{
+  "name": "ngrok",
+  "id": "ngrok",
+  "version": "1.0.0",
+  "description": "Installs the ngrok agent from its official APT repository.",
+  "options": {
+    "authtoken": {
+      "type": "string",
+      "default": "",
+      "description": "Optional ngrok authtoken to configure via 'ngrok config add-authtoken'"
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

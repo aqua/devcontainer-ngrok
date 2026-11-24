@@ -1,0 +1,16 @@
+{
+    "ngrok_basic": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ngrok": {}
+        }
+    },
+    "ngrok_with_authtoken": {
+        "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+        "features": {
+            "ngrok": {
+                "authtoken": "test-dummy-token-12345"
+            }
+        }
+    }
+}
