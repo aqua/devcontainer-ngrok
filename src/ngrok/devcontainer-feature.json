@@ -1,7 +1,7 @@
 {
   "name": "ngrok",
   "id": "ngrok",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Installs the ngrok agent from its official APT repository.",
   "options": {
     "authtoken": {
