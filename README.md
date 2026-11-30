@@ -7,6 +7,8 @@ repository, with optional authtoken configuration.
 
 ```json
 "features": {
-    "ghcr.io/aqua/devcontainer-ngrok/ngrok:1": {}
+    "ghcr.io/aqua/devcontainer-ngrok/ngrok:1": {
+        "authtoken": "optional"
+    }
 }
 ```
