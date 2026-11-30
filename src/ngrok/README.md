@@ -26,4 +26,4 @@ container image layer. Avoid hardcoding real tokens in committed
 
 ---
 
-_Note: This file was auto-generated from the [devcontainer-feature.json](devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
+_Note: This file was auto-generated from the [devcontainer-feature.json](https://github.com/aqua/devcontainer-ngrok/blob/main/src/ngrok/devcontainer-feature.json).  Add additional notes to a `NOTES.md`._
