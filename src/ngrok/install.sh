@@ -3,6 +3,14 @@ set -e
 
 AUTHTOKEN=${AUTHTOKEN:-""}
 
+httpget() {
+    if command -v curl >/dev/null ; then
+        curl -fsSL "$@"
+    elif command -v wget >/dev/null ; then
+        wget -O- "$@"
+    fi
+}
+
 echo "Activating feature 'ngrok'"
 
 # The 'install.sh' entrypoint script is always executed as the root user.
@@ -18,9 +26,11 @@ apt-get install -y --no-install-recommends \
     curl
 
 # Add ngrok GPG key
-echo "Adding ngrok GPG key..."
-mkdir -p /usr/share/keyrings
-curl -fsSL https://ngrok-agent.s3.amazonaws.com/ngrok.asc | gpg --dearmor --yes -o /usr/share/keyrings/ngrok.gpg
+if [ ! -f /usr/share/keyrings/ngrok.gpg ] ; then
+    echo "Adding ngrok GPG key..."
+    mkdir -p /usr/share/keyrings
+    httpget https://ngrok-agent.s3.amazonaws.com/ngrok.asc | gpg --dearmor --yes -o /usr/share/keyrings/ngrok.gpg
+fi
 
 # Add ngrok APT repository
 if ! grep -qr ngrok-agent.s3.amazonaws.com /etc/apt/sources.list* ; then
@@ -44,8 +54,6 @@ if [ -n "${AUTHTOKEN}" ]; then
     ngrok config add-authtoken "${AUTHTOKEN}"
   fi
 fi
-
-rm -rf /var/lib/apt/lists/*
 
 echo "ngrok installation complete!"
 echo "Use 'ngrok version' to verify the installation"
